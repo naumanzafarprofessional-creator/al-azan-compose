@@ -21,6 +21,9 @@ enum class Prayer(
     @SerialName("ishraq")
     Ishraq(R.string.ishraq, true),
 
+    @SerialName("chasht")
+    Chasht(R.string.chasht, true),
+
     @SerialName("zawal")
     Zawal(R.string.zawal, true),
 

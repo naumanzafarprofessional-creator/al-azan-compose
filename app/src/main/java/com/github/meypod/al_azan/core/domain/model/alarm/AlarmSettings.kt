@@ -26,6 +26,8 @@ data class AlarmSettings(
     val sunriseNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val ishraqSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val ishraqNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
+    val chashtSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
+    val chashtNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val zawalSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val zawalNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val dhuhrSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
@@ -46,6 +48,7 @@ data class AlarmSettings(
     val fajrVibration: VibrationMode? = null,
     val sunriseVibration: VibrationMode? = null,
     val ishraqVibration: VibrationMode? = null,
+    val chashtVibration: VibrationMode? = null,
     val zawalVibration: VibrationMode? = null,
     val dhuhrVibration: VibrationMode? = null,
     val asrVibration: VibrationMode? = null,
@@ -73,6 +76,7 @@ data class AlarmSettings(
             Prayer.Fajr -> this.fajrNotify
             Prayer.Sunrise -> this.sunriseNotify
             Prayer.Ishraq -> this.ishraqNotify
+            Prayer.Chasht -> this.chashtNotify
             Prayer.Zawal -> this.zawalNotify
             Prayer.Dhuhr -> this.dhuhrNotify
             Prayer.Asr -> this.asrNotify
@@ -88,6 +92,7 @@ data class AlarmSettings(
             Prayer.Fajr -> this.fajrSound
             Prayer.Sunrise -> this.sunriseSound
             Prayer.Ishraq -> this.ishraqSound
+            Prayer.Chasht -> this.chashtSound
             Prayer.Zawal -> this.zawalSound
             Prayer.Dhuhr -> this.dhuhrSound
             Prayer.Asr -> this.asrSound
@@ -106,6 +111,7 @@ data class AlarmSettings(
             Prayer.Fajr -> copy(fajrNotify = value)
             Prayer.Sunrise -> copy(sunriseNotify = value)
             Prayer.Ishraq -> copy(ishraqNotify = value)
+            Prayer.Chasht -> copy(chashtNotify = value)
             Prayer.Zawal -> copy(zawalNotify = value)
             Prayer.Dhuhr -> copy(dhuhrNotify = value)
             Prayer.Asr -> copy(asrNotify = value)
@@ -124,6 +130,7 @@ data class AlarmSettings(
             Prayer.Fajr -> copy(fajrSound = value)
             Prayer.Sunrise -> copy(sunriseSound = value)
             Prayer.Ishraq -> copy(ishraqSound = value)
+            Prayer.Chasht -> copy(chashtSound = value)
             Prayer.Zawal -> copy(zawalSound = value)
             Prayer.Dhuhr -> copy(dhuhrSound = value)
             Prayer.Asr -> copy(asrSound = value)
@@ -140,6 +147,7 @@ data class AlarmSettings(
             Prayer.Fajr -> this.fajrVibration
             Prayer.Sunrise -> this.sunriseVibration
             Prayer.Ishraq -> this.ishraqVibration
+            Prayer.Chasht -> this.chashtVibration
             Prayer.Zawal -> this.zawalVibration
             Prayer.Dhuhr -> this.dhuhrVibration
             Prayer.Asr -> this.asrVibration
@@ -158,6 +166,7 @@ data class AlarmSettings(
             Prayer.Fajr -> copy(fajrVibration = value)
             Prayer.Sunrise -> copy(sunriseVibration = value)
             Prayer.Ishraq -> copy(ishraqVibration = value)
+            Prayer.Chasht -> copy(chashtVibration = value)
             Prayer.Zawal -> copy(zawalVibration = value)
             Prayer.Dhuhr -> copy(dhuhrVibration = value)
             Prayer.Asr -> copy(asrVibration = value)

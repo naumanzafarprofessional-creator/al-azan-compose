@@ -24,12 +24,14 @@ data class ShariaTimes(
     val tahajjud: Instant,
     val ishraq: Instant = sunrise.plus(15.toDuration(DurationUnit.MINUTES)),
     val zawal: Instant = dhuhr.minus(5.toDuration(DurationUnit.MINUTES)),
+    val chasht: Instant = sunrise.plus((sunset - sunrise) / 4),
 ) {
     fun forPrayer(prayer: Prayer): Instant =
         when (prayer) {
             Prayer.Fajr -> fajr
             Prayer.Sunrise -> sunrise
             Prayer.Ishraq -> ishraq
+            Prayer.Chasht -> chasht
             Prayer.Zawal -> zawal
             Prayer.Dhuhr -> dhuhr
             Prayer.Asr -> asr
@@ -84,6 +86,7 @@ data class ShariaTimes(
             sunrise = prayerTimes.sunrise,
             dhuhr = prayerTimes.dhuhr,
             ishraq = prayerTimes.sunrise.plus(15.toDuration(DurationUnit.MINUTES)),
+            chasht = prayerTimes.sunrise.plus((prayerTimes.sunset - prayerTimes.sunrise) / 4),
             zawal = prayerTimes.dhuhr.minus(5.toDuration(DurationUnit.MINUTES)),
             asr = prayerTimes.asr,
             sunset = prayerTimes.sunset,

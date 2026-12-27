@@ -17,6 +17,9 @@ enum class AdhanKey {
     @SerialName("ishraq")
     Ishraq,
 
+    @SerialName("chasht")
+    Chasht,
+
     @SerialName("zawal")
     Zawal,
 
@@ -48,6 +51,7 @@ fun AdhanKey.toPrayer(): Prayer? =
         AdhanKey.Fajr -> Prayer.Fajr
         AdhanKey.Sunrise -> Prayer.Sunrise
         AdhanKey.Ishraq -> Prayer.Ishraq
+        AdhanKey.Chasht -> Prayer.Chasht
         AdhanKey.Zawal -> Prayer.Zawal
         AdhanKey.Dhuhr -> Prayer.Dhuhr
         AdhanKey.Asr -> Prayer.Asr
@@ -63,6 +67,7 @@ fun Prayer.toAdhanKey(): AdhanKey =
         Prayer.Fajr -> AdhanKey.Fajr
         Prayer.Sunrise -> AdhanKey.Sunrise
         Prayer.Ishraq -> AdhanKey.Ishraq
+        Prayer.Chasht -> AdhanKey.Chasht
         Prayer.Zawal -> AdhanKey.Zawal
         Prayer.Dhuhr -> AdhanKey.Dhuhr
         Prayer.Asr -> AdhanKey.Asr
