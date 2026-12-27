@@ -5,7 +5,9 @@ import com.github.meypod.al_azan.core.domain.model.alarm.AlarmSettings
 import io.github.meypod.adhan_kotlin.PrayerTimes
 import io.github.meypod.adhan_kotlin.SunnahTimes
 import io.github.meypod.adhan_kotlin.data.DateComponents
+import kotlin.time.DurationUnit
 import kotlin.time.Instant
+import kotlin.time.toDuration
 
 @Immutable
 data class ShariaTimes(
@@ -14,6 +16,8 @@ data class ShariaTimes(
     val fajr: Instant,
     val sunrise: Instant,
     val dhuhr: Instant,
+    val ishraq: Instant = sunrise.plus(15.toDuration(DurationUnit.MINUTES)),
+    val zawal: Instant = dhuhr.minus(5.toDuration(DurationUnit.MINUTES)),
     val asr: Instant,
     val sunset: Instant,
     val maghrib: Instant,
@@ -25,6 +29,8 @@ data class ShariaTimes(
         when (prayer) {
             Prayer.Fajr -> fajr
             Prayer.Sunrise -> sunrise
+            Prayer.Ishraq -> ishraq
+            Prayer.Zawal -> zawal
             Prayer.Dhuhr -> dhuhr
             Prayer.Asr -> asr
             Prayer.Sunset -> sunset
@@ -77,6 +83,8 @@ data class ShariaTimes(
             fajr = prayerTimes.fajr,
             sunrise = prayerTimes.sunrise,
             dhuhr = prayerTimes.dhuhr,
+            ishraq = prayerTimes.sunrise.plus(15.toDuration(DurationUnit.MINUTES)),
+            zawal = prayerTimes.dhuhr.minus(5.toDuration(DurationUnit.MINUTES)),
             asr = prayerTimes.asr,
             sunset = prayerTimes.sunset,
             maghrib = prayerTimes.maghrib,

@@ -24,6 +24,10 @@ data class AlarmSettings(
     val fajrNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val sunriseSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val sunriseNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
+    val ishraqSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
+    val ishraqNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
+    val zawalSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
+    val zawalNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val dhuhrSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val dhuhrNotify: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
     val asrSound: PrayerAlarmSettings = PrayerAlarmSettings.Bool(false),
@@ -41,6 +45,8 @@ data class AlarmSettings(
     // per-prayer vibration override; null = fall back to the global [vibrationMode]
     val fajrVibration: VibrationMode? = null,
     val sunriseVibration: VibrationMode? = null,
+    val ishraqVibration: VibrationMode? = null,
+    val zawalVibration: VibrationMode? = null,
     val dhuhrVibration: VibrationMode? = null,
     val asrVibration: VibrationMode? = null,
     val sunsetVibration: VibrationMode? = null,
@@ -66,6 +72,8 @@ data class AlarmSettings(
         when (prayer) {
             Prayer.Fajr -> this.fajrNotify
             Prayer.Sunrise -> this.sunriseNotify
+            Prayer.Ishraq -> this.ishraqNotify
+            Prayer.Zawal -> this.zawalNotify
             Prayer.Dhuhr -> this.dhuhrNotify
             Prayer.Asr -> this.asrNotify
             Prayer.Sunset -> this.sunsetNotify
@@ -79,6 +87,8 @@ data class AlarmSettings(
         when (prayer) {
             Prayer.Fajr -> this.fajrSound
             Prayer.Sunrise -> this.sunriseSound
+            Prayer.Ishraq -> this.ishraqSound
+            Prayer.Zawal -> this.zawalSound
             Prayer.Dhuhr -> this.dhuhrSound
             Prayer.Asr -> this.asrSound
             Prayer.Sunset -> this.sunsetSound
@@ -95,6 +105,8 @@ data class AlarmSettings(
         when (prayer) {
             Prayer.Fajr -> copy(fajrNotify = value)
             Prayer.Sunrise -> copy(sunriseNotify = value)
+            Prayer.Ishraq -> copy(ishraqNotify = value)
+            Prayer.Zawal -> copy(zawalNotify = value)
             Prayer.Dhuhr -> copy(dhuhrNotify = value)
             Prayer.Asr -> copy(asrNotify = value)
             Prayer.Sunset -> copy(sunsetNotify = value)
@@ -111,6 +123,8 @@ data class AlarmSettings(
         when (prayer) {
             Prayer.Fajr -> copy(fajrSound = value)
             Prayer.Sunrise -> copy(sunriseSound = value)
+            Prayer.Ishraq -> copy(ishraqSound = value)
+            Prayer.Zawal -> copy(zawalSound = value)
             Prayer.Dhuhr -> copy(dhuhrSound = value)
             Prayer.Asr -> copy(asrSound = value)
             Prayer.Sunset -> copy(sunsetSound = value)
@@ -125,6 +139,8 @@ data class AlarmSettings(
         when (prayer) {
             Prayer.Fajr -> this.fajrVibration
             Prayer.Sunrise -> this.sunriseVibration
+            Prayer.Ishraq -> this.ishraqVibration
+            Prayer.Zawal -> this.zawalVibration
             Prayer.Dhuhr -> this.dhuhrVibration
             Prayer.Asr -> this.asrVibration
             Prayer.Sunset -> this.sunsetVibration
@@ -141,6 +157,8 @@ data class AlarmSettings(
         when (prayer) {
             Prayer.Fajr -> copy(fajrVibration = value)
             Prayer.Sunrise -> copy(sunriseVibration = value)
+            Prayer.Ishraq -> copy(ishraqVibration = value)
+            Prayer.Zawal -> copy(zawalVibration = value)
             Prayer.Dhuhr -> copy(dhuhrVibration = value)
             Prayer.Asr -> copy(asrVibration = value)
             Prayer.Sunset -> copy(sunsetVibration = value)

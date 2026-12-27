@@ -18,6 +18,12 @@ enum class Prayer(
     @SerialName("sunrise")
     Sunrise(R.string.sunrise, true),
 
+    @SerialName("ishraq")
+    Ishraq(R.string.ishraq, true),
+
+    @SerialName("zawal")
+    Zawal(R.string.zawal, true),
+
     @SerialName("dhuhr")
     Dhuhr(R.string.dhuhr),
 

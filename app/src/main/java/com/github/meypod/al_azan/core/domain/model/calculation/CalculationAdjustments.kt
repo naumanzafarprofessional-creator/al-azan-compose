@@ -10,6 +10,8 @@ import kotlinx.serialization.Serializable
 data class CalculationAdjustments(
     val fajr: Int = 0,
     val sunrise: Int = 0,
+    val ishraq: Int = 0,
+    val zawal: Int = 0,
     val dhuhr: Int = 0,
     val asr: Int = 0,
     val maghrib: Int = 0,

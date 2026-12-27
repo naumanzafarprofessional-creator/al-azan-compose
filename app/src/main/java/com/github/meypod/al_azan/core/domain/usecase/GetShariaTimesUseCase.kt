@@ -70,6 +70,8 @@ class GetShariaTimesUseCase @Inject constructor() {
         val shariaTimes = ShariaTimes.from(dayBeginning, prayerTimes, sunnahTimes)
         return ShariaTimesResult.Available(
             shariaTimes.copy(
+                ishraq = shariaTimes.ishraq.plus(calculationAdjustments.ishraq.toDuration(DurationUnit.MINUTES)),
+                zawal = shariaTimes.zawal.plus(calculationAdjustments.zawal.toDuration(DurationUnit.MINUTES)),
                 midnight = shariaTimes.midnight.plus(calculationAdjustments.midnight.toDuration(DurationUnit.MINUTES)),
                 tahajjud = shariaTimes.tahajjud.plus(calculationAdjustments.tahajjud.toDuration(DurationUnit.MINUTES)),
             ),

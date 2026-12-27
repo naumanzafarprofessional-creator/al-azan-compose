@@ -145,6 +145,8 @@ private fun Prayer.adjValue(s: AdjustmentsUiState): Int =
     when (this) {
         Prayer.Fajr -> s.adjustments.fajr
         Prayer.Sunrise -> s.adjustments.sunrise
+        Prayer.Ishraq -> s.adjustments.ishraq
+        Prayer.Zawal -> s.adjustments.zawal
         Prayer.Dhuhr -> s.adjustments.dhuhr
         Prayer.Asr -> s.adjustments.asr
         Prayer.Sunset -> s.adjustments.sunset

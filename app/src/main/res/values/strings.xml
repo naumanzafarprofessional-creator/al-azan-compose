@@ -46,6 +46,8 @@
          ============================================================ -->
     <string name="fajr">Fajr</string>
     <string name="sunrise">Sunrise</string>
+    <string name="ishraq">Ishraq</string>
+    <string name="zawal">Zawal</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="asr">Asr</string>
     <string name="sunset">Sunset</string>

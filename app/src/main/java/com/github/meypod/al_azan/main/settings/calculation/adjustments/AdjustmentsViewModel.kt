@@ -56,6 +56,8 @@ class AdjustmentsViewModel @Inject constructor(
             when (action.prayer) {
                 Prayer.Fajr -> adj.copy(fajr = adj.fajr + action.delta)
                 Prayer.Sunrise -> adj.copy(sunrise = adj.sunrise + action.delta)
+                Prayer.Ishraq -> adj.copy(ishraq = adj.ishraq + action.delta)
+                Prayer.Zawal -> adj.copy(zawal = adj.zawal + action.delta)
                 Prayer.Dhuhr -> adj.copy(dhuhr = adj.dhuhr + action.delta)
                 Prayer.Asr -> adj.copy(asr = adj.asr + action.delta)
                 Prayer.Sunset -> adj.copy(sunset = adj.sunset + action.delta)
@@ -71,6 +73,8 @@ class AdjustmentsViewModel @Inject constructor(
             when (action.prayer) {
                 Prayer.Fajr -> adj.copy(fajr = action.value)
                 Prayer.Sunrise -> adj.copy(sunrise = action.value)
+                Prayer.Ishraq -> adj.copy(ishraq = action.value)
+                Prayer.Zawal -> adj.copy(zawal = action.value)
                 Prayer.Dhuhr -> adj.copy(dhuhr = action.value)
                 Prayer.Asr -> adj.copy(asr = action.value)
                 Prayer.Sunset -> adj.copy(sunset = action.value)
